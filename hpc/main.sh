@@ -10,12 +10,21 @@
 #BSUB -o hpc/logs/main.out
 #BSUB -e hpc/logs/main.err
 
+
+WITH_SAMPLING=false
+if [[ "$1" == "--sample" ]]; then
+    WITH_SAMPLING=true
+fi
 set -eu
 cd "${LS_SUBCWD:-$PWD}"
 source hpc/env.sh
+
 RUN_EVAL="${RUN_EVAL:-0}"
 nvidia-smi --query-gpu=name --format=csv,noheader || true
+
+mkdir -p results
 mkdir -p results/phase1
+mkdir -p results/phase1/sequences
 mkdir -p results/phase2
 mkdir -p results/phase3
 mkdir -p hpc/logs
