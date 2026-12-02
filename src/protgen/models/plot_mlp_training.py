@@ -1,7 +1,4 @@
 """Plot the MLP training curves from the history CSV written by train_mlp.py.
-
-    uv run python src/protgen/models/plot_mlp_training.py
-    uv run python src/protgen/models/plot_mlp_training.py --history results/phase1/mlp_history.csv
 """
 
 import argparse
