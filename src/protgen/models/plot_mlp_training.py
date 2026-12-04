@@ -1,6 +1,4 @@
-"""Plot the MLP training curves from the history CSV written by train_mlp.py.
-"""
-
+### This is simply plotting code, and not relevant for results
 import argparse
 import math
 from pathlib import Path

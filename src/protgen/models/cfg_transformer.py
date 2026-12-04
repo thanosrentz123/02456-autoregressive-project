@@ -11,20 +11,7 @@ MAX_RESIDUES = 127
 NULL = 3
 
 
-class ConditionalTransformer(Transformer_model):
-    # Def with renduncandy
-    # def __init__(self):
-    #     super().__init__()
-    #     self.seq_embedding = nn.Embedding(VOCAB_SIZE, 128)
-    #     self.pos_embedding = nn.Embedding(SEQ_LEN, 128)
-    #     self.label_embedding = nn.Embedding(4, 128)
-    #     nn.init.zeros_(self.label_embedding.weight)
-    #     self.dol1 = Transformer.decoder_only_layer()
-    #     self.dol2 = Transformer.decoder_only_layer()
-    #     self.ff1 = nn.Linear(128, 200)
-    #     self.relu = nn.ReLU()
-    #     self.ff2 = nn.Linear(200, VOCAB_SIZE)
-    # Def with inheritance
+class ConditionalTransformer(Transformer_model): #Arcetechture fetched from transformer_train.py
     def __init__(self):
         super().__init__(d_model = 128, nhead = 4, d_ff=200, vocab_size=VOCAB_SIZE,pad=PAD, seq_len =SEQ_LEN)
         self.label_embedding = nn.Embedding(4, 128)

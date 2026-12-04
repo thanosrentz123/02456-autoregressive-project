@@ -8,9 +8,7 @@ TOKEN_TO_AA = {i + 3: aa for i, aa in enumerate(AA)}
 
 
 class ProteinClassifier(nn.Module):
-    """Predict protein family from a partially observed sequence."""
-
-    def __init__(self, transformer):
+    def __init__(self, transformer): # We reuse the class defined in transformer_train
         super().__init__()
 
         self.transformer = transformer
@@ -58,10 +56,6 @@ class ProteinClassifier(nn.Module):
 @torch.no_grad()
 def generate(transformer, classifier, family=0, guidance=1.0,
              n_seqs=10, max_length=127, temperature=1.0, device="cpu"):
-    """Generate sequences using log p(next) + lambda * log p(family | context+next).
-
-    Scores each of 20 amino acids plus EOS
-    """
     #We set the models off training mode for the generative task
     transformer.eval()
     classifier.eval()

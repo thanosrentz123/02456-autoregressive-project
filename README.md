@@ -1,3 +1,6 @@
+### Group 53
+# We have put all training and evaluation in hpc/main.sh so executing that will reproduce the results. Plotting and minor experimentation has been done in notebooks, which must be run seperatly
+
 # Autoregressive models of protein sequences
 
 A 02456 Deep Learning project. You build autoregressive sequence models - an MLP with a fixed

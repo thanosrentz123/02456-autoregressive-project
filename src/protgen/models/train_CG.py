@@ -86,7 +86,9 @@ def main():
         print('Saved:', out)
         return
     print('Starting')
-    # Use TA's installed dataset class; do not replace or edit it.
+    
+    # import data
+    
     train_data = ProteinDataset('data/train.csv')
     val_data = ProteinDataset('data/val.csv')
     train_loader = DataLoader(train_data, batch_size=args.batch_size, shuffle=True)

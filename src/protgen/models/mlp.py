@@ -1,5 +1,3 @@
-"""MLP language model"""
-
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -12,8 +10,6 @@ EOS_IDX = total_tokens.index("<EOS>")
 
 
 class MLPLanguageModel(nn.Module):
-    """Predict each amino acid from the previous three tokens."""
-
     def __init__(
         self,
         vocab_size=len(total_tokens),
@@ -39,18 +35,16 @@ class MLPLanguageModel(nn.Module):
         self.hidden_size = in_dim
 
     def _windows(self, x):
-        """Create a three-token context for each position."""
         pad = x.new_full((x.size(0), self.context_size - 1), BOS_IDX)
         padded = torch.cat([pad, x], dim=1)
         return padded.unfold(dimension=1, size=self.context_size, step=1)
 
     def features(self, x):
-        """Return a feature vector for each context."""
         embedded = self.embed(self._windows(x))
         return self.trunk(embedded.flatten(start_dim=2))
 
     def forward(self, x):
-        """(B, L) -> (B, L, vocab_size) next-token logits."""
+        #(B, L) -> (B, L, vocab_size) next-token logits
         return self.head(self.features(x))
 
     def _mask_invalid_outputs(self, logits):
@@ -60,7 +54,7 @@ class MLPLanguageModel(nn.Module):
         return logits
 
     def loss(self, x, x_shifted):
-        """Next-token cross-entropy, averaged over the non-padded positions."""
+        #We will use cross entropy loss
         logits = self._mask_invalid_outputs(self(x))
         return F.cross_entropy(
             logits.reshape(-1, self.vocab_size),
@@ -70,7 +64,7 @@ class MLPLanguageModel(nn.Module):
 
     @torch.no_grad()
     def sample(self, n, max_length=127, temperature=1.0, device="cpu"):
-        """Generate amino-acid sequences by sampling one token at a time."""
+        #Generate amino-acid sequences by sampling one token at a time.
         self.eval()
         context = torch.full((n, self.context_size), BOS_IDX,
                              dtype=torch.long, device=device)

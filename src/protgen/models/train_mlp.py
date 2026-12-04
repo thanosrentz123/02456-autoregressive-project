@@ -29,19 +29,18 @@ def device():
 
 @torch.no_grad()
 def evaluate(model, loader, dev):
-    """Calculate average loss over non-padding targets."""
     model.eval()
     total, count = 0.0, 0
     for x, x_shifted, _, _ in loader:
         x, x_shifted = x.to(dev), x_shifted.to(dev)
-        n = int((x_shifted != -1).sum())
+        n = int((x_shifted != -1).sum()) #Here we track non padding tokens
         total += model.loss(x, x_shifted).item() * n
         count += n
     return total / count
 
 
 def unigram_perplexity(dataset):
-    """Calculate a frequency-only baseline perplexity."""
+    # we want to calculate a frequency-only baseline
     counts = Counter()
     for sequence in dataset.df["sequence"]:
         counts.update(sequence)
